@@ -59,6 +59,9 @@ def get_embedding_model(
                 timeout=config.llm_request_timeout,
                 http_client=http_client,
                 async_http_client=async_http_client,
+                additional_kwargs={
+                    "encoding_format": "float"
+                },
             )
         case LLMEmbeddingBackend.HUGGINGFACE:
             from llama_index.embeddings.huggingface import HuggingFaceEmbedding
